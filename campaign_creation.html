@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Campaign</title>
+    <link rel="stylesheet" href="campaign_creation.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-header">
+            <h1>Create Your Campaign</h1>
+            <p>Bring your idea to life by creating a campaign and sharing your story with the world.</p>
+        </div>
+        <form action="create_campaign.php" method="POST" enctype="multipart/form-data" onsubmit="return validateForm()">
+            <div class="form-group">
+                <label for="title">Campaign Title</label>
+                <input type="text" id="title" name="title" placeholder="Enter your campaign title" required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" placeholder="Tell people about your campaign" rows="5" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="target_amount">Target Amount</label>
+                <input type="number" id="target_amount" name="target_amount" placeholder="Enter target amount (e.g., 5000)" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label for="place">Location</label>
+                <input type="text" id="place" name="place" placeholder="City, Province" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Contact Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" pattern="[0-9]{10}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category" name="category" required>
+                    <option value="education">Education</option>
+                    <option value="medical">Medical</option>
+                    <option value="community">Community</option>
+                    <option value="creative">Creative</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="campaign_dates">Campaign Duration</label>
+                <input type="text" id="campaign_dates" name="campaign_dates" placeholder="Select start and end date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="campaign_photo">Upload Cover Photo</label>
+                <input type="file" id="campaign_photo" name="campaign_photo" accept="image/*" required>
+            </div>
+            <div class="form-group">
+                <label for="permission_document">Upload Government Permission Document:</label>
+                <input type="file" name="permission_document" id="permission_document" accept=".pdf,.jpg,.png" required><p>Note:size of file should be less than 2MB</p>
+            </div>
+            
+            <button type="submit" name="submit" class="submit-btn">Create Campaign</button>
+        </form>
+    </div>
+
+    <!-- Include flatpickr for date range -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        flatpickr("#campaign_dates", {
+            mode: "range",
+            dateFormat: "Y-m-d",
+            altInput: true,
+            altFormat: "F j, Y",
+            onClose: function(selectedDates) {
+                const today = new Date();
+                const startDate = selectedDates[0];
+                if (startDate && startDate < today) {
+                    alert("Start date cannot be in the past. Please select a valid date.");
+                    document.getElementById("campaign_dates").value = "";
+                }
+            }
+        });
+
+        function validateForm() {
+            const targetAmount = document.getElementById("target_amount").value;
+            if (target_Amount <= 0) {
+                alert("Target amount cannot be in negative.");
+                return false;
+            }
+
+            if (targetAmount > 700000) {
+        alert("Target amount cannot be greater than 7 lakh.");
+        return false;
+    }
+
+            const phone = document.getElementById("phone").value;
+            if (!/^[0-9]{10}$/.test(phone)) {
+                alert("Please enter a valid 10-digit phone number.");
+                return false;
+            }
+
+            const campaignDates = document.getElementById("campaign_dates").value;
+            if (!campaignDates) {
+                alert("Please select a valid campaign duration.");
+                return false;
+            }
+
+
+
+    // Parse the campaign start and end date
+    const dateParts = campaignDates.split(' to '); // Split the string into start and end date
+
+if (dateParts.length < 2) {
+    alert("Please select both start and end dates.");
+    return false;
+}
+
+const startDate = new Date(dateParts[0]);
+const endDate = new Date(dateParts[1]);
+
+// Validate that the start date is before the end date
+if (startDate >= endDate) {
+    alert("The start date must be before the end date.");
+    return false;
+}
+
+// Validate that the campaign does not exceed one month from today
+const currentDate = new Date();
+const maxEndDate = new Date();
+maxEndDate.setMonth(currentDate.getMonth() + 1); // Set the maximum allowed end date to one month from today
+
+if (endDate > maxEndDate) {
+    alert("Campaign duration cannot exceed more than one month from the current date.");
+    return false;
+}
+
+            const campaignPhoto = document.getElementById("campaign_photo").files[0];
+            if (!campaignPhoto) {
+                alert("Please upload a cover photo for your campaign.");
+                return false;
+            }
+            
+
+            return true;
+        }
+    </script>
+</body>
+</html>

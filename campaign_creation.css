@@ -1,0 +1,137 @@
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body and Container */
+body {
+    font-family: 'Poppins', Arial, sans-serif; /* Custom font for a modern feel */
+    color: #333;
+    background-color: #e9ecef; /* Soft background color */
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 800px;
+    margin: 50px auto;
+    background: linear-gradient(135deg, #ffffff, #d1e7fd); /* Gradient background for container */
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); /* Softer, more pronounced shadow */
+    padding: 30px; /* Increased padding for better spacing */
+}
+
+/* Form Header */
+.form-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-header h1 {
+    font-size: 2.5em;
+    color: #007bff; 
+    margin-bottom: 15px;
+}
+
+.form-header p {
+    font-size: 1.2em; 
+    color: #666;
+}
+
+/* Form Group */
+.form-group {
+    margin-bottom: 25px; 
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    background-color: #fff; 
+    transition: border-color 0.3s ease; /* Smooth transition */
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #0056b3; /* Darker blue on focus */
+    outline: none;
+    box-shadow: 0 0 6px rgba(0, 123, 255, 0.3); 
+}
+
+.form-group input[type="file"] {
+    padding: 6px;
+}
+
+/* Submit Button */
+.submit-btn {
+    background-color: #007bff; /* Primary color */
+    color: #fff;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.submit-btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px); 
+}
+
+/* Back to Dashboard Button */
+.back-to-dashboard-btn {
+    background-color: #28a745;
+    color: #fff;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 20px; 
+    transition: background-color 0.3s ease;
+}
+
+.back-to-dashboard-btn:hover {
+    background-color: #218838;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .form-header h1 {
+        font-size: 2em; 
+    }
+
+    .form-header p {
+        font-size: 1em; 
+    }
+
+    .form-group {
+        margin-bottom: 20px; 
+    }
+}

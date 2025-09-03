@@ -1,0 +1,240 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body and Container */
+body {
+  font-family: Arial, sans-serif;
+  color: #333;
+  background-color: #f4f4f9;
+  
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header and Navigation */
+header {
+  background-color: #4d7db0;
+  padding: 15px 0;
+}
+
+header h1 {
+  color: #fff;
+  display: inline;
+}
+
+header nav {
+  display: inline;
+  float: right;
+}
+
+header nav a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 10px;
+  padding: 5px 10px;
+}
+
+.button {
+  color: #fff;
+  padding: 8px 12px;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+
+.button:hover {
+  background-color: #0056b3;
+  
+}
+
+.button.primary:hover {
+  background-color: #145498;
+}
+
+/* Hero Section */
+.hero {
+color: #fff;
+padding: 250px 0; /* Increased padding for a taller section */
+text-align: center;
+position: relative;
+background: url('background.jpg') no-repeat center center;
+background-size: cover;
+background-position: center center;
+background-attachment: scroll;
+}
+
+.hero::before {
+content: "";
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background-color: rgba(0, 0, 0, 0.4); /* Adds a dark overlay */
+z-index: 1;
+}
+
+.hero-content {
+position: relative;
+z-index: 2;
+max-width: 800px;
+margin: 0 auto;
+}
+
+.hero-content h2 {
+  font-size: 3em; /* Larger heading */
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+.hero-content p {
+  font-size: 1.2em; /* Larger subheading text */
+  margin-bottom: 30px;
+  color: #f0f0f0;
+}
+
+.hero-content .button {
+  background-color: transparent; /* Make the background transparent */
+color: #fff; /* Set text color */
+border: 2px solid #ffffff; /* Visible white border */
+padding: 10px 20px;
+font-size: 1em;
+text-decoration: none;
+border-radius: 5px;
+transition: background-color 0.3s, color 0.3s; 
+}
+
+.hero-content .button:hover {
+  background-color: #3494e3;
+}
+
+/* Campaigns Section */
+.campaigns {
+  padding: 50px 0;
+  background-color: #fff;
+}
+
+.campaigns h2 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 2em;
+  color: #333;
+}
+
+/* Campaign Card Styling */
+.campaign-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center; /* Centers the cards */
+}
+
+.campaign-card {
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  overflow: hidden;
+  width: calc(45% - 20px); /* Slightly larger cards */
+  text-align: center;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  padding: 20px; /* Adds spacing inside the card */
+  border: 1px solid #e0e0e0;
+}
+
+.campaign-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.campaign-card h3 {
+  font-size: 1.4em;
+  margin: 15px 0 10px;
+  color: #007bff;
+}
+
+.campaign-card p {
+  padding: 0 15px 15px;
+  color: #666;
+  font-size: 0.95em;
+  line-height: 1.6;
+}
+
+.campaign-card .button {
+  background-color: #57cd94;
+  color: #fff;
+  padding: 10px 20px;
+  font-size: 1em;
+  text-decoration: none;
+  border-radius: 5px;
+  margin-top: 15px;
+  display: inline-block;
+  transition: background-color 0.3s;
+}
+
+.campaign-card .button:hover {
+  background-color: #0056b3;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .campaign-grid {
+    flex-direction: column;
+  }
+  .campaign-card {
+    width: 100%; /* Full-width on smaller screens */
+  }
+}
+
+/* Footer Section */
+/* Ensure the body and html take full height */
+html, body {
+height: 100%;
+margin: 0;
+display: flex;
+flex-direction: column;
+}
+
+/* Container to hold the page content */
+.container {
+flex: 1;
+}
+
+/* Footer positioning */
+footer {
+background-color: #333;
+color: #fff;
+padding: 20px 0;
+text-align: center;
+margin-top: auto; /* This ensures the footer stays at the bottom */
+}
+
+footer p {
+margin: 0;
+font-size: 0.9em;
+}
+
+footer nav a {
+color: #fff;
+text-decoration: none;
+margin: 0 10px;
+}
+
+footer nav a:hover {
+text-decoration: underline;
+}
+
+.about-video {
+  width: 80%; /* Adjust size */
+  max-width: 650px; /* Set max width */
+  display: block;
+  margin: 20px auto; /* Center the video */
+  border-radius: 10px; /* Optional: rounded corners */
+}
